@@ -1,0 +1,52 @@
+server:
+  port: 8080   # Gateway is the public face - runs on port 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  # Load config from Config Server
+  config:
+    import: optional:configserver:http://localhost:8888
+
+  cloud:
+    gateway:
+      # Define routing rules
+      routes:
+
+        # Route 1: Any request to /api/products/** goes to product-service
+        - id: product-service-route
+          uri: lb://product-service   # lb:// means Load Balanced (via Eureka)
+          predicates:
+            - Path=/api/products,/api/products/**
+          filters:
+            # /api/products        → /products
+            # /api/products/1      → /products/1
+            # /api/products/1/...  → /products/1/...
+            - RewritePath=/api/(?<remaining>.*), /${remaining}
+
+        # Route 2: Any request to /api/orders/** goes to order-service
+        - id: order-service-route
+          uri: lb://order-service
+          predicates:
+            - Path=/api/orders,/api/orders/**
+          filters:
+            - RewritePath=/api/(?<remaining>.*), /${remaining}
+
+      # Auto discover services from Eureka and create routes automatically
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+# Tell Gateway where Eureka is
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

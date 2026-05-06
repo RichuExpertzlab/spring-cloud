@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: order-service
+  config:
+    import: optional:configserver:http://localhost:8888
+
+# Circuit Breaker settings (Resilience4j)
+resilience4j:
+  circuitbreaker:
+    instances:
+      productService:
+        # After 50% failures in last 10 calls → open circuit (stop calling)
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        # Wait 5 seconds before trying again
+        waitDurationInOpenState: 5s
+        # Allow 3 test calls when circuit is half-open
+        permittedNumberOfCallsInHalfOpenState: 3
+        registerHealthIndicator: true

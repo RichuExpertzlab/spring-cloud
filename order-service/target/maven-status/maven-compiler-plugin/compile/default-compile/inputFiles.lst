@@ -1,0 +1,8 @@
+C:\Users\richu\Downloads\spring-cloud-demo\spring-cloud-demo\order-service\src\main\java\com\demo\order\service\OrderService.java
+C:\Users\richu\Downloads\spring-cloud-demo\spring-cloud-demo\order-service\src\main\java\com\demo\order\OrderServiceApplication.java
+C:\Users\richu\Downloads\spring-cloud-demo\spring-cloud-demo\order-service\src\main\java\com\demo\order\repository\OrderRepository.java
+C:\Users\richu\Downloads\spring-cloud-demo\spring-cloud-demo\order-service\src\main\java\com\demo\order\client\ProductClient.java
+C:\Users\richu\Downloads\spring-cloud-demo\spring-cloud-demo\order-service\src\main\java\com\demo\order\client\ProductClientFallback.java
+C:\Users\richu\Downloads\spring-cloud-demo\spring-cloud-demo\order-service\src\main\java\com\demo\order\model\Order.java
+C:\Users\richu\Downloads\spring-cloud-demo\spring-cloud-demo\order-service\src\main\java\com\demo\order\controller\OrderController.java
+C:\Users\richu\Downloads\spring-cloud-demo\spring-cloud-demo\order-service\src\main\java\com\demo\order\model\ProductDTO.java

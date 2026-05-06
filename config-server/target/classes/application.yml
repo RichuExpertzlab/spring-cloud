@@ -1,0 +1,23 @@
+server:
+  port: 8888   # Config server always runs on 8888 (standard port)
+
+spring:
+  application:
+    name: config-server
+
+  profiles:
+    active: native   # "native" means read config files from local folder (no Git needed)
+
+  cloud:
+    config:
+      server:
+        native:
+          # All config files for other services are stored here
+          search-locations: classpath:/config
+
+# Show all actuator endpoints (health check etc)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

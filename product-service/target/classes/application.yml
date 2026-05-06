@@ -1,0 +1,9 @@
+# This is the ONLY config product-service needs locally
+# Everything else comes from Config Server
+
+spring:
+  application:
+    name: product-service   # IMPORTANT: Must match config file name in Config Server
+  config:
+    import: optional:configserver:http://localhost:8888
+    # "optional:" means: if config server is down, still start (use defaults)

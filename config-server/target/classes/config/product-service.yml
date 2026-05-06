@@ -1,0 +1,33 @@
+# This file is served by Config Server to Product Service
+# File name must match the service name: product-service.yml
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: product-service
+  # H2 in-memory database (no install needed, perfect for beginners)
+  datasource:
+    url: jdbc:h2:mem:productdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true   # Access at http://localhost:8081/h2-console
+  jpa:
+    hibernate:
+      ddl-auto: create-drop   # Auto creates tables on start, drops on stop
+    show-sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+# Custom property you can use in your code with @Value
+app:
+  message: "Hello from Config Server! Product Service is running."

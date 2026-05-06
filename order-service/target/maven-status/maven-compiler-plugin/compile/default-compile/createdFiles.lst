@@ -1,0 +1,8 @@
+com\demo\order\repository\OrderRepository.class
+com\demo\order\model\Order.class
+com\demo\order\model\ProductDTO.class
+com\demo\order\client\ProductClient.class
+com\demo\order\service\OrderService.class
+com\demo\order\client\ProductClientFallback.class
+com\demo\order\controller\OrderController.class
+com\demo\order\OrderServiceApplication.class

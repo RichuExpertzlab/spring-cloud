@@ -1,0 +1,21 @@
+server:
+  port: 8761   # Eureka always runs on 8761 (standard port)
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  client:
+    # Eureka server should NOT register itself with Eureka
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    # Don't wait before starting (good for development)
+    wait-time-in-ms-when-sync-empty: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

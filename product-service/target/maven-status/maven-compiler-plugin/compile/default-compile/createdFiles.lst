@@ -1,0 +1,6 @@
+com\demo\product\service\ProductService.class
+com\demo\product\controller\ProductController.class
+com\demo\product\ProductServiceApplication.class
+com\demo\product\repository\ProductRepository.class
+com\demo\product\service\DataLoader.class
+com\demo\product\model\Product.class
